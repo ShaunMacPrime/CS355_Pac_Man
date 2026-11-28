@@ -40,7 +40,7 @@ void draw_maze()
 }
 
 // will work on player movement and collision detection next DT 11/21~
-
+// seperate file for player movement and collision detection? DT 11/24
 void move_player(int key)
 {
     int new_x = player_x;
@@ -67,4 +67,25 @@ void move_player(int key)
         player_x = new_x;
         player_y = new_y;
     }
+}
+
+// test to see if its working DT - move to main evenntually
+int main()
+{
+    initscr(); // initilize terminal in curses mode
+    keypad(stdscr, TRUE);
+    noecho(); // no typing
+    curs_set(0);
+
+    draw_maze();
+
+    int ch;
+    while ((ch = getch()) != 'q')
+    {
+        move_player(ch);
+        draw_maze();
+    }
+
+    endwin();
+    return 0;
 }
