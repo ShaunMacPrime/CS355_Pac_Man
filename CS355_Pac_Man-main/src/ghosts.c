@@ -113,3 +113,17 @@ void move_ghosts(void)
         }
     }
 }
+// check if a ghost touches Pac-Man
+int check_ghost_collision(void)
+{
+    for (int i = 0; i < NUM_GHOSTS; i++)
+    {
+        // check if the ghost and Pac-Man are at the same position
+        if (ghosts[i].x == player_x && ghosts[i].y == player_y)
+        {
+            return 1; // Pac-Man was caught by a ghost
+        }
+    }
+
+    return 0; // no collision
+}
