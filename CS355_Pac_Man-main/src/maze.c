@@ -2,14 +2,13 @@
 // Dyamond is working on the maze layout the the dots to collect
 #include <stdio.h>
 #include <curses.h>
-
-#define ROWS 9
-#define COLS 23
+#include "maze.h"
+#include "player.h"
 
 char maze[ROWS][COLS + 1] =
     {
         "_______________________",
-        "|...........|.........|",
+        "| ..........|.........|",
         "|.________....______..|",
         "|........__...........|",
         "|.___.|.....|.___.....|",
@@ -18,8 +17,21 @@ char maze[ROWS][COLS + 1] =
         "|......|......|.......|",
         "_______________________"};
 
-int player_x = 1; // horizontal position of the player
-int player_y = 1; // vertical position of the player
+int count_dots(void) // count dots fro score
+{
+    int count = 0;
+    for (int i = 0; i < ROWS; i++)
+    {
+        for (int j = 0; j < COLS; j++)
+        {
+            if (maze[i][j] == '.')
+            {
+                count++;
+            }
+        }
+    }
+    return count;
+}
 
 void draw_maze()
 {
@@ -41,51 +53,25 @@ void draw_maze()
 
 // will work on player movement and collision detection next DT 11/21~
 // seperate file for player movement and collision detection? DT 11/24
-void move_player(int key)
-{
-    int new_x = player_x;
-    int new_y = player_y;
-
-    switch (key)
-    {
-    case KEY_UP:
-        new_y--;
-        break;
-    case KEY_DOWN:
-        new_y++;
-        break;
-    case KEY_LEFT:
-        new_x--;
-        break;
-    case KEY_RIGHT:
-        new_x++;
-        break;
-    }
-
-    if (maze[new_y][new_x] != '_' && maze[new_y][new_x] != '|')
-    {
-        player_x = new_x;
-        player_y = new_y;
-    }
-}
+// moved to player.c DT 11/27
 
 // test to see if its working DT - move to main evenntually
-int main()
-{
-    initscr(); // initilize terminal in curses mode
-    keypad(stdscr, TRUE);
-    noecho(); // no typing
-    curs_set(0);
+// int main()
+// {
+//     initscr(); // initilize terminal in curses mode
+//     keypad(stdscr, TRUE);
+//     noecho(); // no typing
+//     curs_set(0);
 
-    draw_maze();
+//     draw_maze();
 
-    int ch;
-    while ((ch = getch()) != 'q')
-    {
-        move_player(ch);
-        draw_maze();
-    }
+//     int ch;
+//     while ((ch = getch()) != 'q')
+//     {
+//         move_player(ch);
+//         draw_maze();
+//     }
 
-    endwin();
-    return 0;
-}
+//     endwin();
+//     return 0;
+// }
