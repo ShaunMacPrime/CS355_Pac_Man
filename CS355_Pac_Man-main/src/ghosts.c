@@ -5,6 +5,7 @@
 #include <stdlib.h>
 #include <curses.h>
 #include "maze.h"
+#include "player.h"
 
 #define NUM_GHOSTS 4
 
@@ -68,4 +69,47 @@ void draw_ghosts(void)
 
     // update the screen
     refresh();
+}
+
+ 
+ // move the four ghosts in random directions
+void move_ghosts(void)
+{
+    for (int i = 0; i < NUM_GHOSTS; i++)
+    {
+        int new_x = ghosts[i].x;
+        int new_y = ghosts[i].y;
+
+        // generate a random direction from 0 to 3
+        int direction = rand() % 4;
+
+        switch (direction)
+        {
+        case 0:
+            new_y--;
+            break;
+        case 1:
+            new_y++;
+            break;
+        case 2:
+            new_x--;
+            break;
+        case 3:
+            new_x++;
+            break;
+        }
+
+        // check that the ghost stays inside the maze
+        if (new_x >= 0 && new_x < COLS &&
+            new_y >= 0 && new_y < ROWS)
+        {
+            // make sure the ghost does not move through walls
+            if (maze[new_y][new_x] == '.' ||
+                maze[new_y][new_x] == ' ')
+            {
+                ghosts[i].x = new_x;
+                ghosts[i].y = new_y;
+            }
+        }
+    }
 }
