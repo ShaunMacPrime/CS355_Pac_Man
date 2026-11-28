@@ -4,6 +4,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <curses.h>
+#include "maze.h"
 
 #define NUM_GHOSTS 4
 
@@ -17,14 +18,25 @@ typedef struct
 // array to store the four ghosts
 Ghost ghosts[NUM_GHOSTS];
 
-// set the starting positions for the four ghosts
+/ set the starting positions for the four ghosts
 void setup_ghosts(void)
 {
     for (int i = 0; i < NUM_GHOSTS; i++)
     {
-        // generate a random x and y position
-        // 21 and 7 used based upon Dyamond's maze
-        ghosts[i].x = rand() % 21 + 1;
-        ghosts[i].y = rand() % 7 + 1;
+        int x;
+        int y;
+
+        // keep generating positions until an open space is found
+        // Used 21 and 7 based off Dyamond's maze
+        do
+        {
+            x = rand() % 21 + 1;
+            y = rand() % 7 + 1;
+
+        } while (maze[y][x] != '.');
+
+        // save the ghost's position
+        ghosts[i].x = x;
+        ghosts[i].y = y;
     }
 }
