@@ -18,22 +18,39 @@ typedef struct
 // array to store the four ghosts
 Ghost ghosts[NUM_GHOSTS];
 
-/ set the starting positions for the four ghosts
+// set the starting positions for the four ghosts
 void setup_ghosts(void)
 {
     for (int i = 0; i < NUM_GHOSTS; i++)
     {
         int x;
         int y;
+        int taken;
 
         // keep generating positions until an open space is found
-        // Used 21 and 7 based off Dyamond's maze
         do
         {
-            x = rand() % 21 + 1;
-            y = rand() % 7 + 1;
+            x = rand() % (COLS - 2) + 1;
+            y = rand() % (ROWS - 2) + 1;
 
-        } while (maze[y][x] != '.');
+            taken = 0;
+
+            // check if the position is where Pac-Man starts
+            if (x == player_x && y == player_y)
+            {
+                taken = 1;
+            }
+
+            // check if another ghost is already at this position
+            for (int j = 0; j < i; j++)
+            {
+                if (x == ghosts[j].x && y == ghosts[j].y)
+                {
+                    taken = 1;
+                }
+            }
+        //  keep trying if the position is a wall or already taken
+        } while (maze[y][x] != '.' || taken == 1);
 
         // save the ghost's position
         ghosts[i].x = x;
