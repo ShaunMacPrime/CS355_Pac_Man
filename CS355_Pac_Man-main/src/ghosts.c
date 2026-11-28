@@ -57,3 +57,15 @@ void setup_ghosts(void)
         ghosts[i].y = y;
     }
 }
+ // display the four ghosts on the maze
+void draw_ghosts(void)
+{
+    for (int i = 0; i < NUM_GHOSTS; i++)
+    {
+        // draw each ghost at its x and y position
+        mvaddch(ghosts[i].y, ghosts[i].x, 'G');
+    }
+
+    // update the screen
+    refresh();
+}
