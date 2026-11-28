@@ -42,5 +42,5 @@ void setup_game(void)
     srand((unsigned int)time(NULL));
 
     // give the ghosts starting positions
-    setup_ghoat();
+    setup_ghosts();
 }
