@@ -4,6 +4,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <curses.h>
+#include <time.h>
 #include "maze.h"
 #include "player.h"
 #include "ghosts.h"
@@ -23,4 +24,23 @@ void draw_game(void)
 
     // update the screen
     refresh();
+}
+// set up the game before it starts
+void setup_game(void)
+{
+    // start the player at the top left
+    player_x = 1;
+    player_y = 1;
+
+    // reset the player's score
+    score = 0;
+
+    // count how many dots are in the maze
+    dot_left = count_dots();
+
+    // initialize random numbers for the ghost
+    srand((unsigned int)time(NULL));
+
+    // give the ghosts starting positions
+    setup_ghoat();
 }
