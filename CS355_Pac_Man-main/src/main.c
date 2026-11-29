@@ -24,10 +24,15 @@ int main()
     int ch;
     while (1) // Dyamond
     {
-        draw_maze();
+        
+        // changed this to draw_game() because it already draws the maze,
+        // player, ghosts, score, and dots left in one function
+        draw_game();
+        
+        //draw_maze();
 
-        mvprintw(ROWS, 0, "Score: %d", score);
-        mvprintw(ROWS, 20, "Dots Left: %d", dot_left);
+        //mvprintw(ROWS, 0, "Score: %d", score);
+        //mvprintw(ROWS, 20, "Dots Left: %d", dot_left);
 
         ch = getch();
 
