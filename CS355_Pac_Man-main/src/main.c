@@ -28,23 +28,23 @@ int main()
     while (1) // Dyamond
     {
         
-        // changed this to draw_game() because it already draws the maze,
-        // player, ghosts, score, and dots left in one function
-        draw_game();
+    // changed this to draw_game() because it already draws the maze,
+    // player, ghosts, score, and dots left in one function
+    draw_game();
         
-        //draw_maze();
+    //draw_maze();
 
-        //mvprintw(ROWS, 0, "Score: %d", score);
-        //mvprintw(ROWS, 20, "Dots Left: %d", dot_left);
+    //mvprintw(ROWS, 0, "Score: %d", score);
+    //mvprintw(ROWS, 20, "Dots Left: %d", dot_left);
 
-        ch = getch();
+    ch = getch();
 
-        if (ch == 'q')
-        {
-            break;
-        }
+    if (ch == 'q')
+    {
+        break;
+    }
 
-        move_player(ch);
+    // move_player(ch);
 
         
         // changed this to update_game() so the player and ghosts can move
@@ -83,4 +83,8 @@ int main()
         {
         }
         break;
+}
+
+    endwin();
+    return 0;
 }
