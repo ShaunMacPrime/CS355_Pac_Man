@@ -8,6 +8,7 @@
 #include "maze.h"
 #include "player.h"
 #include "ghosts.h"
+#include "game.h"
 
 // display the maze, ghosts, and player's score
 void draw_game(void)
