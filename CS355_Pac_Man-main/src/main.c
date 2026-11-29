@@ -12,7 +12,10 @@ int main()
     keypad(stdscr, TRUE);
     noecho(); // no typing
     curs_set(0);
-    
+
+    // allows ghosts to move even when Pac-Man is not moving
+    timeout(200);
+
     // changed this to setup_game() because it already sets up the
     // player, score, dots, and ghosts all in one function
     setup_game();
@@ -43,18 +46,41 @@ int main()
 
         move_player(ch);
 
-        if (dot_left == 0)
+        
+        // changed this to update_game() so the player and ghosts can move
+        // and the game can check for winning or losing
+        int result = update_game(ch);
+
+        // check if a ghost caught Pac-Man
+        if (result == 1)
         {
-            mvprintw(ROWS, 0, "Score: %d", score);
-            mvprintw(ROWS + 1, 0, "You win! Press "
-                                  "q"
-                                  " to exit.");
-            refresh();
-            getch();
-            break;
+        draw_game();
+        mvprintw(ROWS + 2, 0, "Game Over! Press "
+                              "q"
+                              " to exit.");
+        refresh();
+
+        // wait for the player to press q
+        timeout(-1);
+        while (getch() != 'q')
+        {
         }
+        break;
     }
 
-    endwin();
-    return 0;
+        // check if Pac-Man collected all the dots
+        if (result == 2)
+        {
+        draw_game();
+        mvprintw(ROWS + 2, 0, "You win! Press "
+                              "q"
+                              " to exit.");
+        refresh();
+
+        // wait for the player to press q
+        timeout(-1);
+        while (getch() != 'q')
+        {
+        }
+        break;
 }
