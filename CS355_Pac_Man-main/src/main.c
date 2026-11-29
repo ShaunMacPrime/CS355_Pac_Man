@@ -3,6 +3,7 @@
 #include <curses.h>
 #include "maze.h"
 #include "player.h"
+#include "game.h"
 
 int main()
 {
@@ -11,10 +12,14 @@ int main()
     keypad(stdscr, TRUE);
     noecho(); // no typing
     curs_set(0);
+    
+    // changed this to setup_game() because it already sets up the
+    // player, score, dots, and ghosts all in one function
+    setup_game();
+   
+    //dot_left = count_dots(); // for win condition
 
-    dot_left = count_dots(); // for win condition
-
-    draw_maze();
+    //draw_maze();
 
     int ch;
     while (1) // Dyamond
