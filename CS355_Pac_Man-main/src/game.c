@@ -55,7 +55,7 @@ int update_game(int key)
 }
 
     // chekc if player moved into a ghost
-    if(check_ghost_collision() == 1)
+    if (check_ghost_collision() == 1)
 {
     return 1;
 }
@@ -63,7 +63,7 @@ int update_game(int key)
     move_ghosts();
 
     // check if a ghost caught the player
-    if(check_ghost_collisions() == 1)
+    if (check_ghost_collision() == 1)
     {
         return 1;
     }
