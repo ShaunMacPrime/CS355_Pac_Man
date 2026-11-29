@@ -48,27 +48,27 @@ void setup_game(void)
 // move the player and the ghost + check for collisions
 int update_game(int key)
 {
-    // move player when a key is pressed
-    if (key != ERR)
-    {
+// move player when a key is pressed
+if (key != ERR)
+{
     move_player(key);
-    }
+}
 
-    // check if player moved into a ghost
-    if (check_ghost_collision() == 1)
-    {
+// check if player moved into a ghost
+if (check_ghost_collision() == 1)
+{
     return 1;
-    }
+}
     // check if all the dots have been collected
     if (dot_left == 0)
     {
         return 2; // player wins
-    }
+}
     // move the ghost
     move_ghosts();
 
     // check if a ghost caught the player
-    if (check_ghost_collision() == 1)
+     if (check_ghost_collision() == 1)
     {
         return 1;
     }
