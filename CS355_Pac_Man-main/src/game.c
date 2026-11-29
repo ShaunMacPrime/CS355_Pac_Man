@@ -44,3 +44,28 @@ void setup_game(void)
     // give the ghosts starting positions
     setup_ghosts();
 }
+
+// move the player and the ghost + check for collisions
+int update_game(int key)
+{
+    // move player when a key is pressed
+    if (key != ERR)
+{
+    move_player(key);
+}
+
+    // chekc if player moved into a ghost
+    if(check_ghost_collision() == 1)
+{
+    return 1;
+}
+    // move the ghost
+    move_ghosts();
+
+    // check if a ghost caught the player
+    if(check_ghost_collisions() == 1)
+    {
+        return 1;
+    }
+    return 0; // game continues
+}
