@@ -4,6 +4,8 @@
 #include "maze.h"
 #include "player.h"
 #include "game.h"
+#include "ghosts.h"
+#include "game.h"
 
 int main()
 {
