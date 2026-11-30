@@ -10,6 +10,20 @@
 #include "ghosts.h"
 #include "game.h"
 
+// number of power pellets in the maze
+#define NUM_POWER_PELLETS 4
+
+// stores each power pellet's position and whether its active or not
+typedef struct
+{
+    int x;
+    int y;
+    int active;
+} PowerPellet;
+
+// array to store the four power pellets
+PowerPellet power_pellets[NUM_POWER_PELLETS];
+
 // display the maze, ghosts, and player's score
 void draw_game(void)
 {
