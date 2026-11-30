@@ -4,6 +4,8 @@
 #include <curses.h>
 #include "maze.h"
 #include "player.h"
+#include "ghosts.h"
+#include "game.h"
 
 char maze[ROWS][COLS + 1] =
     {
