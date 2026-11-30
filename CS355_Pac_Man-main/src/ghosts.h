@@ -16,4 +16,7 @@ void move_ghosts(void);
 // check if a ghost touches Pac-Man
 int check_ghost_collision(void);
 
+// check if a ghost is at a specific position
+int is_ghost_at(int x, int y);
+
 #endif
