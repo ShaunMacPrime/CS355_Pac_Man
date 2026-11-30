@@ -30,10 +30,15 @@ void move_player(int key)
         break;
     }
 
-    if (maze[new_y][new_x] != '_' && maze[new_y][new_x] != '|')
+    if (maze[new_y][new_x] != '_' && maze[new_y][new_x] != '|') // pacman does not walk through walls
     {
         player_x = new_x;
         player_y = new_y;
+    }
+
+    if (new_x < 0 || new_x >= COLS || new_y < 0 || new_y >= ROWS)
+    {
+        return; 
     }
 
     if (maze[player_y][player_x] == '.')
