@@ -139,7 +139,9 @@ int check_ghost_collision(void)
         {
             return 1; // Pac-Man was caught by a ghost
         }
-    }
+    }   
+        return 0; // no collision
+}
     // check if a ghost is at a specific position
     int is_ghost_at(int x, int y)
     {
@@ -153,7 +155,4 @@ int check_ghost_collision(void)
     }
 
     return 0; // no ghost at this position
-}
-
-    return 0; // no collision
 }
