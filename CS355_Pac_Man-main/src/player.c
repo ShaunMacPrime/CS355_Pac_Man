@@ -36,7 +36,7 @@ void move_player(int key)
         player_y = new_y;
     }
 
-    if (new_x < 0 || new_x >= COLS || new_y < 0 || new_y >= ROWS)
+    if (new_x < 0 || new_x >= COLS || new_y < 0 || new_y >= ROWS) // extra check for boundry 
     {
         return; 
     }
