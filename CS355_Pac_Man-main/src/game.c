@@ -24,6 +24,51 @@ typedef struct
 // array to store the four power pellets
 PowerPellet power_pellets[NUM_POWER_PELLETS];
 
+// randomly choose positions for the four power pellets
+void setup_power_pellets(void)
+{
+    for (int i = 0; i < NUM_POWER_PELLETS; i++)
+    {
+        int x;
+        int y;
+        int taken;
+
+        // keep looking until a valid position is found
+        do
+        {
+            x = rand() % (COLS - 2) + 1;
+            y = rand() % (ROWS - 2) + 1;
+
+            taken = 0;
+
+            // do not place a pellet where Pac-Man starts
+            if (x == player_x && y == player_y)
+            {
+                taken = 1;
+            }
+
+            // prevent two power pellets from sharing a position
+            for (int j = 0; j < i; j++)
+            {
+                if (x == power_pellets[j].x &&
+                    y == power_pellets[j].y)
+                {
+                    taken = 1;
+                }
+            }
+
+        } while ((maze[y][x] != '.' &&
+                  maze[y][x] != ' ') || taken == 1);
+
+        // save the pellet's position
+        power_pellets[i].x = x;
+        power_pellets[i].y = y;
+
+        // mark the pellet as available
+        power_pellets[i].active = 1;
+    }
+}
+
 // display the maze, ghosts, and player's score
 void draw_game(void)
 {
