@@ -2,6 +2,7 @@
 // Shaun is working on the four ghosts and their movement
 #include <stdio.h>
 #include <curses.h>
+#include <stdlib.h>
 #include "maze.h"
 #include "player.h"
 #include "game.h"
