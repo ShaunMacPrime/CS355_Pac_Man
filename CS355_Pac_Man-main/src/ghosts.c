@@ -50,14 +50,16 @@ void setup_ghosts(void)
                     taken = 1;
                 }
             }
-        //  keep trying if the position is a wall or already taken
-        } while (maze[y][x] != '.' || taken == 1);
+        
+            // keep trying if the position is a wall or already taken
+            } while ((maze[y][x] != '.' && maze[y][x] != ' ') || taken == 1);
 
-        // save the ghost's position
-        ghosts[i].x = x;
-        ghosts[i].y = y;
+
+            // save the ghost's position
+            ghosts[i].x = x;
+            ghosts[i].y = y;
+        }
     }
-}
  // display the four ghosts on the maze
 void draw_ghosts(void)
 {
