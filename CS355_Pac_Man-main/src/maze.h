@@ -2,8 +2,8 @@
 #ifndef MAZE_H
 #define MAZE_H
 
-#define ROWS 9
-#define COLS 23
+#define ROWS 30
+#define COLS 30
 
 extern char maze[ROWS][COLS + 1];
 
