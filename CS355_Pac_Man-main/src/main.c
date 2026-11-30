@@ -45,7 +45,12 @@ int main()
     {
         break;
     }
-
+        
+if (ch == 'w')
+        {
+            dot_left = 0;
+            break;
+        }
     // move_player(ch);
 
         
