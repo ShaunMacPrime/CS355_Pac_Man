@@ -105,13 +105,27 @@ void move_ghosts(void)
         if (new_x >= 0 && new_x < COLS &&
             new_y >= 0 && new_y < ROWS)
         {
-            // make sure the ghost does not move through walls
-            if (maze[new_y][new_x] == '.' ||
-                maze[new_y][new_x] == ' ')
-            {
-                ghosts[i].x = new_x;
-                ghosts[i].y = new_y;
-            }
+            
+        // check if another ghost is already at the new position
+        int taken = 0;
+
+        for (int j = 0; j < NUM_GHOSTS; j++)
+        {
+            if (j != i && ghosts[j].x == new_x &&
+                ghosts[j].y == new_y)
+                {
+            taken = 1;
+        }
+    }
+
+// move ghost only if the space is open and not taken
+if ((maze[new_y][new_x] == '.' ||
+     maze[new_y][new_x] == ' ') && taken == 0)
+{
+    ghosts[i].x = new_x;
+    ghosts[i].y = new_y;
+}
+
         }
     }
 }
