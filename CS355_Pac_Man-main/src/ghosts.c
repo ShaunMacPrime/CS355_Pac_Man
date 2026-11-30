@@ -113,9 +113,9 @@ void move_ghosts(void)
         {
             if (j != i && ghosts[j].x == new_x &&
                 ghosts[j].y == new_y)
-                {
+            {
             taken = 1;
-        }
+            }
     }
 
 // move ghost only if the space is open and not taken
