@@ -2,6 +2,8 @@
 #include <curses.h>
 #include "maze.h"
 #include "player.h"
+#include "ghosts.h"
+#include "game.h"
 // Dyamond
 
 int player_x = 1; // horizontal position of the player
