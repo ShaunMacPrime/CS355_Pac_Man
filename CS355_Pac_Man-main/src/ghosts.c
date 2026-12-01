@@ -139,30 +139,60 @@ if ((maze[new_y][new_x] == '.' ||
         }
     }
 }
-// check if a ghost touches Pac-Man
+
+// give an eaten ghost a new random position
+void respawn_ghost(int i)
+{
+    int x;
+    int y;
+    int taken;
+
+    do
+    {
+        x = rand() % (COLS - 2) + 1;
+        y = rand() % (ROWS - 2) + 1;
+
+        taken = 0;
+
+        // do not respawn on Pac-Man
+        if (x == player_x && y == player_y)
+        {
+            taken = 1;
+        }
+
+        // do not respawn on another ghost
+        for (int j = 0; j < NUM_GHOSTS; j++)
+        {
+            if (j != i && ghosts[j].x == x && ghosts[j].y == y)
+            {
+                taken = 1;
+            }
+        }
+
+    } while ((maze[y][x] != '.' && maze[y][x] != ' ') || taken == 1);
+
+    // move the eaten ghost to its new position
+    ghosts[i].x = x;
+    ghosts[i].y = y;
+}
+// check if Pac-Man touches a ghost
 int check_ghost_collision(void)
 {
     for (int i = 0; i < NUM_GHOSTS; i++)
     {
-        // check if the ghost and Pac-Man are at the same position
         if (ghosts[i].x == player_x && ghosts[i].y == player_y)
         {
-            return 1; // Pac-Man was caught by a ghost
-        }
-    }   
-        return 0; // no collision
-}
-    // check if a ghost is at a specific position
-    int is_ghost_at(int x, int y)
-    {
-    // check the position of all four ghosts
-    for (int i = 0; i < NUM_GHOSTS; i++)
-    {
-        if (ghosts[i].x == x && ghosts[i].y == y)
-        {
-            return 1; // a ghost is at this position
+            // Pac-Man eats the ghost during power mode
+            if (is_power_active() == 1)
+            {
+                respawn_ghost(i);
+            }
+            else
+            {
+                return 1; // ghost caught Pac-Man
+            }
         }
     }
 
-    return 0; // no ghost at this position
+    return 0; // Pac-Man was not caught
 }
