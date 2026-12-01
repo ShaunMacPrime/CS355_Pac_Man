@@ -74,12 +74,30 @@ void setup_power_pellets(void)
         power_pellets[i].active = 1;
     }
 }
-
+// display the four power pellets that have not been collected
+void draw_power_pellets(void)
+{
+    for (int i = 0; i < NUM_POWER_PELLETS; i++)
+    {
+        // only display pellets that are still active
+        if (power_pellets[i].active == 1)
+        {
+            // keep Pac-Man visible if he is on a pellet
+            if (power_pellets[i].x != player_x || power_pellets[i].y != player_y)
+            {
+                mvaddch(power_pellets[i].y, power_pellets[i].x, 'O');
+            }
+        }
+    }
+}
 // display the maze, ghosts, and player's score
 void draw_game(void)
 {
     // draw the maze and Pac-Man
     draw_maze();
+    
+    // draw the power pellets on the maze
+    draw_power_pellets();
 
     // draw the four ghosts
     draw_ghosts();
