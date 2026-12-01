@@ -46,6 +46,12 @@ void setup_power_pellets(void)
             {
                 taken = 1;
             }
+            
+            // do not place a power pellet where a ghost is located
+            if (is_ghost_at(x, y) == 1)
+            {
+            taken = 1;
+            }
 
             // prevent two power pellets from sharing a position
             for (int j = 0; j < i; j++)
