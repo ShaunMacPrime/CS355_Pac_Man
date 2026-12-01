@@ -60,12 +60,7 @@ int main()
     result = update_game(ch);
     }
 
-        // move_player(ch);
-
-        // changed this to update_game() so the player and ghosts can move
-        // and the game can check for winning or losing
-        result = update_game(ch);
-
+    
         // check if a ghost caught Pac-Man
         if (result == 1)
         {
