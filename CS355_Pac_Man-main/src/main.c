@@ -46,15 +46,18 @@ int main()
             break;
         }
         int result;
+
+        // press w to demonstrate the win screen
         if (ch == 'w')
         {
-            dot_left = 0;
-            result = 2;
-        }
-        else
-        {
-            result = update_game(ch);
-        }
+        dot_left = 0;
+        result = 2;
+    }
+    else
+    {
+    // update the game once so the player and ghosts move normally
+    result = update_game(ch);
+}
 
         // move_player(ch);
 
