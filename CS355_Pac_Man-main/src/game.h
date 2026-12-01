@@ -13,4 +13,8 @@ void setup_game(void);
 // move the player and ghosts and check for collisions
 int update_game(int key);
 
+
+// added this so other files can check if Pac-Man's power-up is active
+int is_power_active(void);
+
 #endif
