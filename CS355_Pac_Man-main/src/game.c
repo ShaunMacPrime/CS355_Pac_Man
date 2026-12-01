@@ -115,6 +115,19 @@ void check_power_pellet(void)
     }
 }
 
+// added this function to check if Pac-Man's
+// 10-second power-up is still active
+int is_power_active(void)
+{
+    // check if the current time is before the power-up ends
+    if (time(NULL) < pp_end_time)
+    {
+        return 1; // power-up is active
+    }
+
+    return 0; // power-up has ended
+}
+
 // display the maze, ghosts, and player's score
 void draw_game(void)
 {
