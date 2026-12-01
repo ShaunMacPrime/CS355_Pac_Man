@@ -23,7 +23,8 @@ typedef struct
 
 // array to store the four power pellets
 PowerPellet power_pellets[NUM_POWER_PELLETS];
-
+// stores when Pac-Man's power-up will end
+time_t pp_end_time = 0;
 // randomly choose positions for the four power pellets
 void setup_power_pellets(void)
 {
@@ -90,6 +91,30 @@ void draw_power_pellets(void)
         }
     }
 }
+
+
+// check if Pac-Man collects a power pellet
+// and start his 10-second power-up
+void check_power_pellet(void)
+{
+    for (int i = 0; i < NUM_POWER_PELLETS; i++)
+    {
+        // check if Pac-Man is on an active power pellet
+        if (power_pellets[i].active == 1 &&
+            power_pellets[i].x == player_x &&
+            power_pellets[i].y == player_y)
+        {
+            // mark the pellet as collected
+            power_pellets[i].active = 0;
+
+            // set the power-up to end after 10 seconds
+            pp_end_time = time(NULL) + 10;
+
+            break;
+        }
+    }
+}
+
 // display the maze, ghosts, and player's score
 void draw_game(void)
 {
@@ -141,7 +166,10 @@ int update_game(int key)
     {
         move_player(key);
     }
-
+    
+    // check if Pac-Man collected a power pellet
+    check_power_pellet();
+   
     // check if player moved into a ghost
     if (check_ghost_collision() == 1)
     {
