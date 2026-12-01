@@ -62,16 +62,25 @@ void setup_ghosts(void)
             ghosts[i].y = y;
         }
     }
- // display the four ghosts on the maze
+
+// display the four ghosts on the maze
+// changed this so ghosts look different during power mode
 void draw_ghosts(void)
 {
     for (int i = 0; i < NUM_GHOSTS; i++)
     {
-        // draw each ghost at its x and y position
-        mvaddch(ghosts[i].y, ghosts[i].x, 'G');
+        // display lowercase g when power-up is active
+        if (is_power_active() == 1)
+        {
+            mvaddch(ghosts[i].y, ghosts[i].x, 'g');
+        }
+        else
+        {
+            // display normal ghosts
+            mvaddch(ghosts[i].y, ghosts[i].x, 'G');
+        }
     }
 
-    // update the screen
     refresh();
 }
 
