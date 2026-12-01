@@ -110,6 +110,10 @@ void setup_game(void)
     // give the ghosts starting positions
     setup_ghosts();
 }
+    
+    // set up the power pellets after the ghosts so
+    // they do not spawn in the same positions
+    setup_power_pellets();
 
 // move the player and ghosts and check for collisions
 int update_game(int key)
