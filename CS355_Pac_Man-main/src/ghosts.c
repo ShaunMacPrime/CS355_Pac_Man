@@ -196,3 +196,17 @@ int check_ghost_collision(void)
 
     return 0; // Pac-Man was not caught
 }
+// check if a ghost is at a specific position
+int is_ghost_at(int x, int y)
+{
+    // check the position of all four ghosts
+    for (int i = 0; i < NUM_GHOSTS; i++)
+    {
+        if (ghosts[i].x == x && ghosts[i].y == y)
+        {
+            return 1; // ghost is at this position
+        }
+    }
+
+    return 0; // no ghost at this position
+}
