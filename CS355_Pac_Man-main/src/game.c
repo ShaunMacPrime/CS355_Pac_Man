@@ -142,9 +142,11 @@ void draw_game(void)
     // draw the four ghosts
     draw_ghosts();
 
-    // display score and dots remaining
+     // display score and dots remaining
+    attron(COLOR_PAIR(5)); // Set color for score
     mvprintw(ROWS, 0, "Score: %d", score);
     mvprintw(ROWS + 1, 0, "Dots Left: %d", dot_left);
+    attroff(COLOR_PAIR(5)); // Reset color for score
 
     // update the screen
     refresh();
