@@ -66,6 +66,8 @@ void setup_ghosts(void)
 // changed this so ghosts look different during power mode
 void draw_ghosts(void)
 {
+    attron(COLOR_PAIR(3)); // Set color for ghosts
+
     for (int i = 0; i < NUM_GHOSTS; i++)
     {
         // display lowercase g when power-up is active
@@ -79,7 +81,7 @@ void draw_ghosts(void)
             mvaddch(ghosts[i].y, ghosts[i].x, 'G');
         }
     }
-
+    attroff(COLOR_PAIR(3)); // Reset color for ghosts
     refresh();
 }
 
