@@ -14,7 +14,17 @@ int main()
     keypad(stdscr, TRUE);
     noecho(); // no typing
     curs_set(0);
+// COLOR!
+    if (has_colors())
+    {
+        start_color();
 
+        init_pair(1, COLOR_YELLOW, COLOR_BLACK); //pacman
+        init_pair(2, COLOR_BLUE, COLOR_BLACK); //border
+        init_pair(3, COLOR_RED, COLOR_BLACK); //ghost
+        init_pair(4, COLOR_MAGENTA, COLOR_BLACK); // power up
+        init_pair(5, COLOR_CYAN, COLOR_BLACK); //score
+    }
     // allows ghosts to move even when Pac-Man is not moving
     timeout(200);
 
