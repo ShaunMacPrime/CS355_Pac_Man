@@ -70,7 +70,10 @@ void draw_maze()
         }
     }
 
+   attron(COLOR_PAIR(1)); // Set color for Pac-Man
     mvaddch(player_y, player_x, 'P');
+    attroff(COLOR_PAIR(1)); // Reset color for Pac-Man
+    attroff(COLOR_PAIR(2)); // Reset color for maze
 
     refresh();
 }
