@@ -78,6 +78,7 @@ void setup_power_pellets(void)
 // display the four power pellets that have not been collected
 void draw_power_pellets(void)
 {
+    attron(COLOR_PAIR(4)); // Set color for power pellets
     for (int i = 0; i < NUM_POWER_PELLETS; i++)
     {
         // only display pellets that are still active
@@ -90,6 +91,7 @@ void draw_power_pellets(void)
             }
         }
     }
+    attroff(COLOR_PAIR(4)); // Reset color for power pellets
 }
 
 
